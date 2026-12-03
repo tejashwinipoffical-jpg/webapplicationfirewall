@@ -1,0 +1,9 @@
+{"time":"2026-10-23T13:44:54.032Z","method":"GET","path":"/dashboard","status":200,"result":"ALLOWED","reason":"Passed basic rules","durationMs":26}
+{"time":"2026-10-23T13:47:20.985Z","method":"GET","path":"/demo","status":304,"result":"ALLOWED","reason":"Passed basic rules","durationMs":2}
+{"time":"2026-10-23T13:47:27.235Z","method":"GET","path":"/demo","status":200,"result":"ALLOWED","reason":"Passed basic rules","durationMs":1}
+{"time":"2026-10-23T13:47:34.386Z","method":"GET","path":"/demo","status":304,"result":"ALLOWED","reason":"Passed basic rules","durationMs":1}
+{"time":"2026-10-23T13:48:59.888Z","method":"GET","path":"/demo","status":304,"result":"ALLOWED","reason":"Passed basic rules","durationMs":1}
+{"time":"2026-10-23T13:49:04.686Z","method":"GET","path":"/demo","status":304,"result":"ALLOWED","reason":"Passed basic rules","durationMs":1}
+{"time":"2026-10-23T13:51:22.244Z","method":"GET","path":"/demo","status":304,"result":"ALLOWED","reason":"Passed basic rules","durationMs":1}
+{"time":"2026-10-23T13:52:08.237Z","method":"GET","path":"/demo","status":304,"result":"ALLOWED","reason":"Passed basic rules","durationMs":1}
+{"time":"2026-10-23T13:55:15.938Z","method":"GET","path":"/demo","status":200,"result":"ALLOWED","reason":"Passed basic rules","durationMs":1}

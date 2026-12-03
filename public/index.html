@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WAF Security Dashboard</title>
+    <style>
+        .status-card {
+    background: white;
+    padding: 18px;
+    margin: 15px 0;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+#wafStatus {
+    color: #16a34a;
+    font-weight: bold;
+}
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #172033;
+        }
+
+        header {
+            background: #101c35;
+            color: white;
+            padding: 24px;
+        }
+
+        header h1 { margin: 0 0 8px; }
+        header p { margin: 0; color: #cbd5e1; }
+
+        main {
+            max-width: 1100px;
+            margin: 28px auto;
+            padding: 0 18px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 18px;
+        }
+
+        .card, .panel {
+            background: white;
+            border-radius: 12px;
+            padding: 22px;
+            box-shadow: 0 3px 12px #0000000c;
+        }
+
+        .card p { color: #64748b; margin: 0; }
+        .card h2 { font-size: 34px; margin: 12px 0 0; }
+        .allowed { color: #15803d; }
+        .blocked { color: #dc2626; }
+
+        .panel { margin-top: 24px; overflow-x: auto; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 16px;
+            font-size: 14px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 12px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th { background: #f8fafc; }
+
+        .status {
+            font-weight: bold;
+        }
+
+        .refresh {
+            padding: 10px 16px;
+            border: 0;
+            border-radius: 7px;
+            background: #1d4ed8;
+            color: white;
+            cursor: pointer;
+        }
+
+        #message { color: #64748b; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🛡️ WAF Security Dashboard</h1>
+        <div class="status-card">
+    <h3>WAF Protection Status</h3>
+    <p id="wafStatus">Checking protection status...</p>
+</div>
+        <p>Web Application Firewall | Traffic Monitoring</p>
+    </header>
+
+    <main>
+        <div class="cards">
+            <section class="card">
+                <p>Total Requests</p>
+                <h2 id="total">0</h2>
+            </section>
+
+            <section class="card">
+                <p>Allowed Requests</p>
+                <h2 id="allowed" class="allowed">0</h2>
+            </section>
+
+            <section class="card">
+                <p>Blocked Requests</p>
+                <h2 id="blocked" class="blocked">0</h2>
+            </section>
+        </div>
+
+        <section class="panel">
+            <button class="refresh" onclick="loadDashboard()">
+                Refresh Data
+            </button>
+            
+<button onclick="exportLogs()" style="background:#16a34a; color:white; padding:10px 16px; border:0; border-radius:6px; cursor:pointer; margin-left:8px;">
+    Export Logs CSV
+</button>
+
+            
+<h2>Traffic Overview</h2>
+<div style="width: 100%; max-width: 700px; margin: 20px auto;">
+    <canvas id="historyChart"></canvas>
+</div>
+<div style="width: 100%; max-width: 500px; margin: 20px auto;">
+    <canvas id="trafficChart"></canvas>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<h2>Security Summary</h2>
+
+<p id="securityAlert" role="status" style="font-weight:bold; margin:12px 0;">
+    Loading security status...
+</p>
+
+
+<div style="display: flex; gap: 20px; flex-wrap: wrap; margin: 20px 0;">
+    <div style="background: #fff1f2; padding: 20px; border-radius: 10px; flex: 1; min-width: 180px;">
+        <p>Total Blocked Requests</p>
+        <h2 id="summaryBlocked" style="color: #dc2626;">0</h2>
+    </div>
+
+    <div style="background: #eff6ff; padding: 20px; border-radius: 10px; flex: 1; min-width: 180px;">
+        <p>Most Common Attack</p>
+        <h2 id="commonAttack">None</h2>
+    </div>
+</div>
+
+
+
+          
+<h2>Recent Security Events</h2>
+
+<div style="display:flex; gap:10px; flex-wrap:wrap; margin:15px 0;">
+    <input
+        id="logSearch"
+        type="text"
+        placeholder="Search URL or attack reason..."
+        oninput="renderFilteredLogs()"
+        style="padding:10px; flex:1; min-width:200px; border:1px solid #ccc; border-radius:6px;"
+    />
+
+    <select
+        id="logFilter"
+        onchange="renderFilteredLogs()"
+        style="padding:10px; border:1px solid #ccc; border-radius:6px;"
+    >
+        <option value="ALL">All Requests</option>
+        <option value="ALLOWED">Allowed Only</option>
+        <option value="BLOCKED">Blocked Only</option>
+    </select>
+</div>
+
+
+<table>
+    <thead>
+        <tr>
+            <th>Time</th>
+            <th>Method</th>
+            <th>Path</th>
+            <th>Result</th>
+            <th>Reason</th>
+        </tr>
+    </thead>
+    <tbody id="logsBody">
+        <tr>
+            <td colspan="5">Loading traffic...</td>
+        </tr>
+    </tbody>
+</table>
+     
+<script>
+    
+let historyChart;
+let trafficChart;
+let allSecurityLogs = [];
+
+// Traffic History Bar Chart
+function updateHistoryChart(logs) {
+    const canvas = document.getElementById("historyChart");
+
+    if (!canvas || typeof Chart === "undefined") return;
+
+    const recent = logs.slice(0, 10).reverse();
+
+    const labels = recent.map(log =>
+        log.time ? new Date(log.time).toLocaleTimeString() : "-"
+    );
+
+    const allowed = recent.map(log =>
+        log.result === "ALLOWED" ? 1 : 0
+    );
+
+    const blocked = recent.map(log =>
+        log.result === "BLOCKED" ? 1 : 0
+    );
+
+    const data = {
+        labels: labels,
+        datasets: [
+            {
+                label: "Allowed",
+                data: allowed,
+                backgroundColor: "#16a34a"
+            },
+            {
+                label: "Blocked",
+                data: blocked,
+                backgroundColor: "#dc2626"
+            }
+        ]
+    };
+
+    if (historyChart) {
+        historyChart.data = data;
+        historyChart.update();
+    } else {
+        historyChart = new Chart(canvas, {
+            type: "bar",
+            data: data,
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: { stepSize: 1 }
+                    }
+                }
+            }
+        });
+    }
+}
+
+
+// Allowed and Blocked Doughnut Chart
+function updateTrafficChart(allowed, blocked) {
+    const canvas = document.getElementById("trafficChart");
+
+    if (!canvas || typeof Chart === "undefined") return;
+
+    if (trafficChart) {
+        trafficChart.data.datasets[0].data = [allowed, blocked];
+        trafficChart.update();
+        return;
+    }
+
+    trafficChart = new Chart(canvas, {
+        type: "doughnut",
+        data: {
+            labels: ["Allowed Requests", "Blocked Requests"],
+            datasets: [{
+                data: [allowed, blocked],
+                backgroundColor: ["#16a34a", "#dc2626"]
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: "bottom"
+                }
+            }
+        }
+    });
+}
+
+
+// Export Security Logs as CSV
+async function exportLogs() {
+    try {
+        const response = await fetch("/api/logs");
+
+        if (!response.ok) {
+            throw new Error("Could not fetch logs");
+        }
+
+        const logs = await response.json();
+
+        if (!logs.length) {
+            alert("No security logs to export.");
+            return;
+        }
+
+        const columns = [
+            "time",
+            "method",
+            "path",
+            "status",
+            "result",
+            "reason",
+            "durationMs"
+        ];
+
+        const escapeCSV = value =>
+            '"' + String(value ?? "").replace(/"/g, '""') + '"';
+
+        const csv = [
+            columns.join(","),
+            ...logs.map(log =>
+                columns.map(column => escapeCSV(log[column])).join(",")
+            )
+        ].join("\r\n");
+
+        const blob = new Blob(
+            ["\uFEFF" + csv],
+            { type: "text/csv;charset=utf-8;" }
+        );
+
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = "waf-security-logs.csv";
+        link.click();
+
+        URL.revokeObjectURL(url);
+
+    } catch (error) {
+        console.error("Export failed:", error);
+        alert("Could not export security logs.");
+    }
+}
+
+
+// Search and Filter Security Events
+function renderFilteredLogs() {
+    const searchInput = document.getElementById("logSearch");
+    const filterInput = document.getElementById("logFilter");
+    const tbody = document.getElementById("logsBody");
+
+    if (!searchInput || !filterInput || !tbody) return;
+
+    const search = searchInput.value.toLowerCase().trim();
+    const filter = filterInput.value;
+
+    const filteredLogs = allSecurityLogs.filter(log => {
+        const matchesSearch =
+            (log.path || "").toLowerCase().includes(search) ||
+            (log.reason || "").toLowerCase().includes(search);
+
+        const matchesFilter =
+            filter === "ALL" || log.result === filter;
+
+        return matchesSearch && matchesFilter;
+    });
+
+    tbody.replaceChildren();
+
+    if (filteredLogs.length === 0) {
+        const row = tbody.insertRow();
+        const cell = row.insertCell();
+
+        cell.colSpan = 5;
+        cell.textContent = "No matching security events found.";
+        return;
+    }
+
+    filteredLogs.forEach(log => {
+        const row = tbody.insertRow();
+
+        const values = [
+            log.time ? new Date(log.time).toLocaleTimeString() : "-",
+            log.method || "-",
+            log.path || "-",
+            log.result || "-",
+            log.reason || log.wafReason || "-"
+        ];
+
+        values.forEach((value, index) => {
+            const cell = row.insertCell();
+            cell.textContent = value;
+
+            if (index === 3) {
+                cell.style.color =
+                    value === "BLOCKED" ? "red" : "green";
+            }
+        });
+    });
+}
+
+
+// Load Dashboard Data
+async function loadDashboard() {
+    try {
+        const [statsResponse, logsResponse] = await Promise.all([
+            fetch("/api/stats"),
+            fetch("/api/logs")
+        ]);
+
+        if (!statsResponse.ok || !logsResponse.ok) {
+            throw new Error("Failed to fetch dashboard data");
+        }
+
+        const stats = await statsResponse.json();
+        const logs = await logsResponse.json();
+
+        if (!Array.isArray(logs)) {
+            throw new Error("Invalid security logs data");
+        }
+
+        // Store logs for search and filter
+        allSecurityLogs = logs;
+
+        // Update security alert
+        const blockedLogs = logs.filter(
+            log => log.result === "BLOCKED"
+        );
+
+        const blockedCount = blockedLogs.length;
+
+        const alertBox = document.getElementById("securityAlert");
+
+        if (alertBox) {
+            alertBox.textContent = blockedCount > 0
+                ? `Security Alert: ${blockedCount} blocked request(s) found in the logs.`
+                : "No blocked requests found.";
+
+            alertBox.style.color =
+                blockedCount > 0 ? "#dc2626" : "#16a34a";
+        }
+
+        // Update security summary
+        document.getElementById("summaryBlocked").textContent =
+            blockedCount;
+
+        const attackCounts = {};
+
+        blockedLogs.forEach(log => {
+            const reason = log.reason || "Unknown";
+            attackCounts[reason] = (attackCounts[reason] || 0) + 1;
+        });
+
+        const commonAttack = Object.keys(attackCounts).sort(
+            (a, b) => attackCounts[b] - attackCounts[a]
+        )[0];
+
+        document.getElementById("commonAttack").textContent =
+            commonAttack || "None";
+
+        // Update dashboard counters
+        const total = stats.totalRequests ?? stats.total ?? 0;
+        const allowed = stats.allowedRequests ?? stats.allowed ?? 0;
+        const blocked = stats.blockedRequests ?? stats.blocked ?? 0;
+
+        document.getElementById("total").textContent = total;
+        document.getElementById("allowed").textContent = allowed;
+        document.getElementById("blocked").textContent = blocked;
+
+        // Update charts
+        updateTrafficChart(allowed, blocked);
+        updateHistoryChart(logs);
+
+        // Display filtered security events
+        renderFilteredLogs();
+
+        console.log("Dashboard refreshed:", stats, logs);
+
+    } catch (error) {
+        console.error("Refresh failed:", error);
+        alert("Refresh failed. Check the browser console and server terminal.");
+    }
+}
+
+
+// Check WAF Connection
+async function checkWAFStatus() {
+    const status = document.getElementById("wafStatus");
+
+    if (!status) return;
+
+    try {
+        const response = await fetch("/api/stats");
+
+        if (!response.ok) {
+            throw new Error("API unavailable");
+        }
+
+        await response.json();
+
+        status.textContent = "● WAF Dashboard Connected";
+        status.style.color = "#16a34a";
+
+    } catch (error) {
+        status.textContent = "● WAF Dashboard Connection Failed";
+        status.style.color = "#dc2626";
+    }
+}
+
+
+// Start Dashboard
+document.addEventListener("DOMContentLoaded", () => {
+    loadDashboard();
+    checkWAFStatus();
+
+    // Automatically refresh every 5 seconds
+    setInterval(() => {
+        loadDashboard();
+    }, 5000);
+});
+
+ 
+
+
+
+</script>
+  
+
+</body>
+</html>

@@ -1,0 +1,668 @@
+[
+  {
+    "time": "2026-11-24T13:27:29.663Z",
+    "method": "GET",
+    "path": "/favicon.ico",
+    "status": 404,
+    "result": "ALLOWED",
+    "reason": "Passed basic rules",
+    "durationMs": 102
+  },
+  {
+    "time": "2026-11-24T13:27:28.226Z",
+    "method": "GET",
+    "path": "/dashboard",
+    "status": 304,
+    "result": "ALLOWED",
+    "reason": "Passed basic rules",
+    "durationMs": 97
+  },
+  {
+    "time": "2026-11-24T13:07:40.776Z",
+    "method": "GET",
+    "path": "/favicon.ico",
+    "status": 404,
+    "result": "ALLOWED",
+    "reason": "Passed basic rules",
+    "durationMs": 6
+  },
+  {
+    "time": "2026-11-24T13:07:37.811Z",
+    "method": "GET",
+    "path": "/dashboard",
+    "status": 304,
+    "result": "ALLOWED",
+    "reason": "Passed basic rules",
+    "durationMs": 233
+  },
+  {
+    "time": "2026-10-30T15:40:30.519Z",
+    "method": "GET",
+    "path": "/dashboard",
+    "status": 200,
+    "result": "ALLOWED",
+    "reason": "Passed basic rules",
+    "durationMs": 21
+  },
+  {
+    "time": "2026-10-30T15:28:01.724Z",
+    "method": "GET",
+    "path": "/dashboard",
+    "status": 304,
+    "result": "ALLOWED",
+    "reason": "Passed basic rules",
+    "durationMs": 1
+  },
+  {
+    "time": "2026-10-30T15:26:29.290Z",
+    "method": "GET",
+    "path": "/dashboard",
+    "status": 304,
+    "result": "ALLOWED",
+    "reason": "Passed basic rules",
+    "durationMs": 3
+  },
+  {
+    "time": "2026-10-30T15:26:26.826Z",
+    "method": "GET",
+    "path": "/dashboard",
+    "status": 200,
+    "result": "ALLOWED",
+    "reason": "Passed basic rules",
+    "durationMs": 4
+  },
+  {
+    "time": "2026-10-30T15:17:16.955Z",
+    "method": "GET",
+    "path": "/dashboard",
+    "status": 304,
+    "result": "ALLOWED",
+    "reason": "Passed basic rules",
+    "durationMs": 2
+  },
+  {
+    "time": "2026-10-30T15:16:54.290Z",
+    "method": "GET",
+    "path": "/dashboard",
+    "status": 200,
+    "result": "ALLOWED",
+    "reason": "Passed basic rules",
+    "durationMs": 17
+  },
+  {
+    "time": "2026-10-30T15:14:19.041Z",
+    "method": "GET",
+    "path": "/demo",
+    "status": 403,
+    "result": "BLOCKED",
+    "reason": "Suspicious Scanner",
+    "durationMs": 0
+  },
+  {
+    "time": "2026-10-30T15:12:31.161Z",
+    "method": "GET",
+    "path": "/dashboard",
+    "status": 304,
+    "result": "ALLOWED",
+    "reason": "Passed basic rules",
+    "durationMs": 1
+  },
+  {
+    "time": "2026-10-30T15:12:30.013Z",
+    "method": "GET",
+    "path": "/dashboard",
+    "status": 304,
+    "result": "ALLOWED",
+    "reason": "Passed basic rules",
+    "durationMs": 2
+  },
+  {
+    "time": "2026-10-30T15:12:27.166Z",
+    "method": "GET",
+    "path": "/dashboard",
+    "status": 304,
+    "result": "ALLOWED",
+    "reason": "Passed basic rules",
+    "durationMs": 2
+  },
+  {
+    "time": "2026-10-30T15:12:13.925Z",
+    "method": "GET",
+    "path": "/demo",
+    "status": 403,
+    "result": "BLOCKED",
+    "reason": "Suspicious Scanner",
+    "durationMs": 0
+  },
+  {
+    "time": "2026-10-30T15:11:33.671Z",
+    "method": "GET",
+    "path": "/dashboard",
+    "status": 304,
+    "result": "ALLOWED",
+    "reason": "Passed basic rules",
+    "durationMs": 6
+  },
+  {
+    "time": "2026-10-30T15:11:21.731Z",
+    "method": "GET",
+    "path": "/demo",
+    "status": 403,
+    "result": "BLOCKED",
+    "reason": "Suspicious Scanner",
+    "durationMs": 1
+  },
+  {
+    "time": "2026-10-30T15:11:15.504Z",
+    "method": "GET",
+    "path": "/demo",
+    "status": 200,
+    "result": "ALLOWED",
+    "reason": "Passed basic rules",
+    "durationMs": 1
+  },
+  {
+    "time": "2026-10-30T15:11:04.192Z",
+    "method": "GET",
+    "path": "/demo",
+    "status": 403,
+    "result": "BLOCKED",
+    "reason": "Suspicious Scanner",
+    "durationMs": 1
+  },
+  {
+    "time": "2026-10-30T15:08:38.766Z",
+    "method": "GET",
+    "path": "/favicon.ico",
+    "status": 404,
+    "result": "ALLOWED",
+    "reason": "Passed basic rules",
+    "durationMs": 7
+  },
+  {
+    "time": "2026-10-30T14:40:00.376Z",
+    "method": "GET",
+    "path": "/favicon.ico",
+    "status": 404,
+    "result": "ALLOWED",
+    "reason": "Passed basic rules",
+    "durationMs": 4
+  },
+  {
+    "time": "2026-10-30T14:39:59.441Z",
+    "method": "GET",
+    "path": "/dashboard",
+    "status": 304,
+    "result": "ALLOWED",
+    "reason": "Passed basic rules",
+    "durationMs": 39
+  },
+  {
+    "time": "2026-10-29T14:59:11.448Z",
+    "method": "GET",
+    "path": "/dashboard",
+    "status": 304,
+    "result": "ALLOWED",
+    "reason": "Passed basic rules",
+    "durationMs": 3
+  },
+  {
+    "time": "2026-10-29T14:59:10.605Z",
+    "method": "GET",
+    "path": "/dashboard",
+    "status": 304,
+    "result": "ALLOWED",
+    "reason": "Passed basic rules",
+    "durationMs": 2
+  },
+  {
+    "time": "2026-10-29T14:58:36.634Z",
+    "method": "GET",
+    "path": "/dashboard",
+    "status": 304,
+    "result": "ALLOWED",
+    "reason": "Passed basic rules",
+    "durationMs": 2
+  },
+  {
+    "time": "2026-10-29T14:56:38.043Z",
+    "method": "GET",
+    "path": "/dashboard",
+    "status": 304,
+    "result": "ALLOWED",
+    "reason": "Passed basic rules",
+    "durationMs": 2
+  },
+  {
+    "time": "2026-10-29T14:56:31.772Z",
+    "method": "GET",
+    "path": "/demo",
+    "status": 403,
+    "result": "BLOCKED",
+    "reason": "Suspicious Scanner",
+    "durationMs": 0
+  },
+  {
+    "time": "2026-10-29T14:54:57.474Z",
+    "method": "GET",
+    "path": "/dashboard",
+    "status": 304,
+    "result": "ALLOWED",
+    "reason": "Passed basic rules",
+    "durationMs": 1
+  },
+  {
+    "time": "2026-10-29T14:54:47.283Z",
+    "method": "GET",
+    "path": "/demo?file=..%2F..%2Fwindows%2Fwin.ini",
+    "status": 403,
+    "result": "BLOCKED",
+    "reason": "Path Traversal",
+    "durationMs": 0
+  },
+  {
+    "time": "2026-10-29T14:52:07.340Z",
+    "method": "GET",
+    "path": "/dashboard",
+    "status": 304,
+    "result": "ALLOWED",
+    "reason": "Passed basic rules",
+    "durationMs": 2
+  },
+  {
+    "time": "2026-10-29T14:51:57.791Z",
+    "method": "GET",
+    "path": "/demo?q=%3Cscript%3Ealert(1)%3C%2Fscript%3E",
+    "status": 403,
+    "result": "BLOCKED",
+    "reason": "XSS",
+    "durationMs": 1
+  },
+  {
+    "time": "2026-10-29T14:49:33.655Z",
+    "method": "GET",
+    "path": "/dashboard",
+    "status": 304,
+    "result": "ALLOWED",
+    "reason": "Passed basic rules",
+    "durationMs": 7
+  },
+  {
+    "time": "2026-10-29T14:49:18.868Z",
+    "method": "GET",
+    "path": "/demo?id=1%20OR%201=1",
+    "status": 403,
+    "result": "BLOCKED",
+    "reason": "SQL Injection",
+    "durationMs": 1
+  },
+  {
+    "time": "2026-10-29T14:49:07.649Z",
+    "method": "GET",
+    "path": "/demo",
+    "status": 200,
+    "result": "ALLOWED",
+    "reason": "Passed basic rules",
+    "durationMs": 8
+  },
+  {
+    "time": "2026-10-29T14:41:41.985Z",
+    "method": "GET",
+    "path": "/dashboard",
+    "status": 200,
+    "result": "ALLOWED",
+    "reason": "Passed basic rules",
+    "durationMs": 2
+  },
+  {
+    "time": "2026-10-29T14:32:39.829Z",
+    "method": "GET",
+    "path": "/dashboard",
+    "status": 304,
+    "result": "ALLOWED",
+    "reason": "Passed basic rules",
+    "durationMs": 2
+  },
+  {
+    "time": "2026-10-29T14:32:37.100Z",
+    "method": "GET",
+    "path": "/dashboard",
+    "status": 304,
+    "result": "ALLOWED",
+    "reason": "Passed basic rules",
+    "durationMs": 1
+  },
+  {
+    "time": "2026-10-29T14:32:35.302Z",
+    "method": "GET",
+    "path": "/dashboard",
+    "status": 304,
+    "result": "ALLOWED",
+    "reason": "Passed basic rules",
+    "durationMs": 1
+  },
+  {
+    "time": "2026-10-29T14:32:33.589Z",
+    "method": "GET",
+    "path": "/dashboard",
+    "status": 304,
+    "result": "ALLOWED",
+    "reason": "Passed basic rules",
+    "durationMs": 2
+  },
+  {
+    "time": "2026-10-29T14:31:54.288Z",
+    "method": "GET",
+    "path": "/dashboard",
+    "status": 200,
+    "result": "ALLOWED",
+    "reason": "Passed basic rules",
+    "durationMs": 7
+  },
+  {
+    "time": "2026-10-29T14:24:14.620Z",
+    "method": "GET",
+    "path": "/dashboard",
+    "status": 304,
+    "result": "ALLOWED",
+    "reason": "Passed basic rules",
+    "durationMs": 1
+  },
+  {
+    "time": "2026-10-29T14:21:36.480Z",
+    "method": "GET",
+    "path": "/dashboard",
+    "status": 200,
+    "result": "ALLOWED",
+    "reason": "Passed basic rules",
+    "durationMs": 6
+  },
+  {
+    "time": "2026-10-29T14:19:51.380Z",
+    "method": "GET",
+    "path": "/dashboard",
+    "status": 200,
+    "result": "ALLOWED",
+    "reason": "Passed basic rules",
+    "durationMs": 10
+  },
+  {
+    "time": "2026-10-29T14:13:26.408Z",
+    "method": "GET",
+    "path": "/dashboard",
+    "status": 304,
+    "result": "ALLOWED",
+    "reason": "Passed basic rules",
+    "durationMs": 12
+  },
+  {
+    "time": "2026-10-29T14:09:27.889Z",
+    "method": "GET",
+    "path": "/dashboard",
+    "status": 304,
+    "result": "ALLOWED",
+    "reason": "Passed basic rules",
+    "durationMs": 2
+  },
+  {
+    "time": "2026-10-29T14:09:25.731Z",
+    "method": "GET",
+    "path": "/dashboard",
+    "status": 200,
+    "result": "ALLOWED",
+    "reason": "Passed basic rules",
+    "durationMs": 14
+  },
+  {
+    "time": "2026-10-29T13:45:25.423Z",
+    "method": "GET",
+    "path": "/health",
+    "status": 200,
+    "result": "ALLOWED",
+    "reason": "Passed basic rules",
+    "durationMs": 2
+  },
+  {
+    "time": "2026-10-29T13:45:10.546Z",
+    "method": "GET",
+    "path": "/health",
+    "status": 200,
+    "result": "ALLOWED",
+    "reason": "Passed basic rules",
+    "durationMs": 16
+  },
+  {
+    "time": "2026-10-29T13:36:29.145Z",
+    "method": "GET",
+    "path": "/health",
+    "status": 200,
+    "result": "ALLOWED",
+    "reason": "Passed basic rules",
+    "durationMs": 1
+  },
+  {
+    "time": "2026-10-29T13:33:42.453Z",
+    "method": "GET",
+    "path": "/health",
+    "status": 200,
+    "result": "ALLOWED",
+    "reason": "Passed basic rules",
+    "durationMs": 2
+  },
+  {
+    "time": "2026-10-29T13:33:09.424Z",
+    "method": "GET",
+    "path": "/health",
+    "status": 200,
+    "result": "ALLOWED",
+    "reason": "Passed basic rules",
+    "durationMs": 10
+  },
+  {
+    "time": "2026-10-29T13:30:28.719Z",
+    "method": "GET",
+    "path": "/health",
+    "status": 200,
+    "result": "ALLOWED",
+    "reason": "Passed basic rules",
+    "durationMs": 8
+  },
+  {
+    "time": "2026-10-29T13:26:36.104Z",
+    "method": "POST",
+    "path": "/demo",
+    "status": 405,
+    "result": "ALLOWED",
+    "reason": "Unsupported HTTP Method",
+    "durationMs": 7
+  },
+  {
+    "time": "2026-10-29T13:23:30.531Z",
+    "method": "POST",
+    "path": "/demo",
+    "status": 404,
+    "result": "ALLOWED",
+    "reason": "Passed basic rules",
+    "durationMs": 1
+  },
+  {
+    "time": "2026-10-29T13:18:30.178Z",
+    "method": "GET",
+    "path": "/demo",
+    "status": 403,
+    "result": "BLOCKED",
+    "reason": "Suspicious Scanner",
+    "durationMs": 2
+  },
+  {
+    "time": "2026-10-29T13:16:31.381Z",
+    "method": "GET",
+    "path": "/demo",
+    "status": 403,
+    "result": "BLOCKED",
+    "reason": "Suspicious Scanner",
+    "durationMs": 8
+  },
+  {
+    "time": "2026-10-29T13:10:03.526Z",
+    "method": "GET",
+    "path": "/favicon.ico",
+    "status": 404,
+    "result": "ALLOWED",
+    "reason": "Passed basic rules",
+    "durationMs": 7
+  },
+  {
+    "time": "2026-10-29T13:10:02.621Z",
+    "method": "GET",
+    "path": "/dashboard",
+    "status": 200,
+    "result": "ALLOWED",
+    "reason": "Passed basic rules",
+    "durationMs": 40
+  },
+  {
+    "time": "2026-10-26T16:45:43.800Z",
+    "method": "GET",
+    "path": "/demo?file=..%2F..%2Fsecret.txt&utm_source=chatgpt.com",
+    "status": 403,
+    "result": "BLOCKED",
+    "reason": "Path Traversal",
+    "durationMs": 3
+  },
+  {
+    "time": "2026-10-26T16:44:41.908Z",
+    "method": "GET",
+    "path": "/dashboard?utm_source=chatgpt.com",
+    "status": 304,
+    "result": "ALLOWED",
+    "reason": "Passed basic rules",
+    "durationMs": 6
+  },
+  {
+    "time": "2026-10-26T16:44:16.057Z",
+    "method": "GET",
+    "path": "/demo?file=..%2F..%2Fsecret.txt&utm_source=chatgpt.com",
+    "status": 403,
+    "result": "BLOCKED",
+    "reason": "Path Traversal",
+    "durationMs": 14
+  },
+  {
+    "time": "2026-10-26T16:40:58.735Z",
+    "method": "GET",
+    "path": "/dashboard?utm_source=chatgpt.com",
+    "status": 200,
+    "result": "ALLOWED",
+    "reason": "Passed basic rules",
+    "durationMs": 5
+  },
+  {
+    "time": "2026-10-26T16:36:48.484Z",
+    "method": "GET",
+    "path": "/dashboard?utm_source=chatgpt.com",
+    "status": 200,
+    "result": "ALLOWED",
+    "reason": "Passed basic rules",
+    "durationMs": 2
+  },
+  {
+    "time": "2026-10-26T16:34:03.999Z",
+    "method": "GET",
+    "path": "/dashboard?utm_source=chatgpt.com",
+    "status": 200,
+    "result": "ALLOWED",
+    "reason": "Passed basic rules",
+    "durationMs": 4
+  },
+  {
+    "time": "2026-10-26T16:30:55.409Z",
+    "method": "GET",
+    "path": "/dashboard?utm_source=chatgpt.com",
+    "status": 200,
+    "result": "ALLOWED",
+    "reason": "Passed basic rules",
+    "durationMs": 9
+  },
+  {
+    "time": "2026-10-26T16:20:10.843Z",
+    "method": "GET",
+    "path": "/dashboard?utm_source=chatgpt.com",
+    "status": 304,
+    "result": "ALLOWED",
+    "reason": "Passed basic rules",
+    "durationMs": 1
+  },
+  {
+    "time": "2026-10-26T16:20:10.632Z",
+    "method": "GET",
+    "path": "/dashboard?utm_source=chatgpt.com",
+    "status": 304,
+    "result": "ALLOWED",
+    "reason": "Passed basic rules",
+    "durationMs": 3
+  },
+  {
+    "time": "2026-10-26T16:20:05.669Z",
+    "method": "GET",
+    "path": "/dashboard?utm_source=chatgpt.com",
+    "status": 304,
+    "result": "ALLOWED",
+    "reason": "Passed basic rules",
+    "durationMs": 20
+  },
+  {
+    "time": "2026-10-26T16:16:36.426Z",
+    "method": "GET",
+    "path": "/dashboard",
+    "status": 304,
+    "result": "ALLOWED",
+    "reason": "Passed basic rules",
+    "durationMs": 12
+  },
+  {
+    "time": "2026-10-26T16:14:20.486Z",
+    "method": "GET",
+    "path": "/dashboard",
+    "status": 304,
+    "result": "ALLOWED",
+    "reason": "Passed basic rules",
+    "durationMs": 8
+  },
+  {
+    "time": "2026-10-26T16:12:21.359Z",
+    "method": "GET",
+    "path": "/demo?q=OR+1=1&utm_source=chatgpt.com",
+    "status": 403,
+    "result": "BLOCKED",
+    "reason": "SQL Injection",
+    "durationMs": 1
+  },
+  {
+    "time": "2026-10-26T16:12:14.958Z",
+    "method": "GET",
+    "path": "/demo?utm_source=chatgpt.com",
+    "status": 304,
+    "result": "ALLOWED",
+    "reason": "Passed basic rules",
+    "durationMs": 2
+  },
+  {
+    "time": "2026-10-26T16:12:07.689Z",
+    "method": "GET",
+    "path": "/dashboard?utm_source=chatgpt.com",
+    "status": 200,
+    "result": "ALLOWED",
+    "reason": "Passed basic rules",
+    "durationMs": 14
+  },
+  {
+    "time": "2026-10-26T16:12:00.800Z",
+    "method": "GET",
+    "path": "/dashboard",
+    "status": 304,
+    "result": "ALLOWED",
+    "reason": "Passed basic rules",
+    "durationMs": 15
+  }
+]
